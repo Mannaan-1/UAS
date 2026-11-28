@@ -1,0 +1,265 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portofolio Labib Abdul Manan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: beranda = bidang titik raster interaktif; galeri bergeser ke samping saat scroll; kontak hitam penuh. Satu tema, hitam putih. */
+:root{--k:#000;--p:#fff;--d:"Unbounded","Arial Black",sans-serif;--b:"Instrument Sans",Arial,sans-serif;--l:max(20px,env(safe-area-inset-left,0px));--r:max(20px,env(safe-area-inset-right,0px));color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--p);color:var(--k);font:400 17px/1.55 var(--b)}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--p);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:56px;display:flex;justify-content:space-between;align-items:center;padding-left:var(--l);padding-right:var(--r);background:var(--p);border-bottom:1px solid var(--k)}
+nav b{font:800 13px var(--d)}
+#maju{position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--k);transform-origin:left;transform:scaleX(0)}
+nav a[aria-current]{background-size:100% 2px}
+main{overflow-x:clip}
+nav div{display:flex}
+nav a{text-decoration:none;font-size:15px;padding:4px 9px}
+section{scroll-margin-top:56px}
+h1,h2{font-family:var(--d);margin:0}
+.sembunyi{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#beranda{height:clamp(480px,calc(100svh - 56px),920px);display:flex;flex-direction:column}
+#raster{flex:1;min-height:0;width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.bawah{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding:18px var(--r) 24px var(--l)}
+.bawah p{margin:0;max-width:40ch}
+.tombol{border:1.5px solid currentColor;border-radius:99px;background:transparent;padding:10px 20px;text-decoration:none}
+#tentang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:40px 64px;border-top:1px solid var(--k);padding:clamp(72px,11vw,144px) var(--r) clamp(72px,11vw,144px) var(--l)}
+.cerita{min-width:0;max-width:600px}
+.cerita p{margin:0 0 20px}
+.cerita .utama{font:300 clamp(24px,3vw,38px)/1.35 var(--d)}
+.cerita h3{margin:32px 0 4px;font:500 20px var(--d)}
+.cerita .catatan{font-size:15px;margin:0 0 12px}
+.cerita dl{margin:0 0 32px;border-top:1px solid var(--k)}
+.cerita dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--k)}
+.cerita dd{margin:0;font-weight:600}
+.foto{margin:0;width:100%;max-width:460px;grid-column:1;grid-row:2;align-self:start}
+.foto img{display:block;width:100%;height:auto;border:1.5px solid var(--k);filter:grayscale(1) contrast(1.08)}
+#tentang h2{grid-column:1}
+#tentang .cerita{grid-column:2;grid-row:1/span 2}
+.cerita .tombol{display:inline-block}
+#galeri{border-top:1px solid var(--k)}
+.tempel{padding-block:48px}
+.judul{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;padding-left:var(--l);padding-right:var(--r)}
+h2{font-weight:800;font-size:clamp(36px,7vw,92px);line-height:1;letter-spacing:-.03em}
+.judul p{margin:0;max-width:34ch}
+#rel{--h:clamp(220px,40svh,360px);align-items:center;display:flex;gap:24px;margin-top:32px;padding-left:var(--l);padding-right:var(--r);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--l)}
+.karya{flex:0 0 min(82vw,calc(var(--h)*var(--a)));scroll-snap-align:start;border:0;background:none;padding:4px 0;text-align:left}
+.bingkai{display:block;aspect-ratio:var(--a);border:1.5px solid var(--k);overflow:hidden;background:var(--p)}
+.bingkai>*{display:block;width:100%;height:100%;object-fit:contain}
+.bingkai img{transition:transform .4s}
+.karya:hover img,.karya:focus-visible img{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.bingkai img{transition:none}}
+.ket{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-top:12px}
+.ket strong{font:500 17px var(--d)}
+.jalan #galeri{height:var(--tinggi)}
+.jalan .tempel{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:center;padding-block:16px;overflow:hidden}
+.jalan #rel{overflow:visible;width:max-content;will-change:transform}
+dialog{width:min(900px,calc(100% - 32px));border:1.5px solid var(--p);background:var(--k);color:var(--p);padding:16px}
+dialog::backdrop{background:#000e}
+dialog .bingkai{aspect-ratio:auto;height:min(70vh,720px);border-color:var(--p);background:var(--k)}
+dialog .bingkai img,dialog .bingkai img:hover{transform:none}
+dialog .tombol{margin-top:12px}
+#kontak{background:var(--k);color:var(--p);padding:96px var(--r) 32px var(--l)}
+#kontak p{max-width:34ch;font-size:20px}
+#surel{display:block;margin:48px 0 24px;font:300 clamp(22px,5.6vw,76px)/1.15 var(--d);overflow-wrap:anywhere;user-select:all}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--p);margin-top:96px;padding-top:20px}
+@media(max-width:800px){#tentang{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#tentang .cerita,.foto{grid-column:1;grid-row:auto}}
+@media(max-width:560px){nav b{font-size:9px;width:7em;line-height:1.35}nav a{font-size:13px;padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Efek hover. Berlaku juga saat fokus keyboard atau ditekan di layar sentuh. */
+.tombol{--isi:var(--k);--balik:var(--p);display:inline-block;background:linear-gradient(var(--isi),var(--isi)) left/0 100% no-repeat;transition:background-size .35s,color .25s,transform .2s}
+.tombol:is(:hover,:focus-visible,:active){background-size:100% 100%;color:var(--balik);transform:translateY(-3px)}
+dialog .tombol,#kontak .tombol{--isi:var(--p);--balik:var(--k)}
+nav a,footer a{background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;transition:background-size .3s}
+nav a:is(:hover,:focus-visible,:active),footer a:is(:hover,:focus-visible,:active){background-size:100% 2px}
+nav b,footer span,h2,.cerita h3,.cerita .utama,.cerita .catatan,.cerita>p,.judul p,#kontak>p,.bawah p{transition:transform .3s,letter-spacing .3s}
+nav b:hover,footer span:hover{letter-spacing:.06em}
+h2:hover{letter-spacing:.01em}
+.cerita h3:hover,.cerita p:hover,.judul p:hover,#kontak>p:hover,.bawah p:hover{transform:translateX(10px)}
+.cerita dl div{padding-inline:4px;background:linear-gradient(var(--k),var(--k)) left/0 100% no-repeat;transition:background-size .4s,color .25s,padding .3s}
+.cerita dl div:is(:hover,:active){background-size:100% 100%;color:var(--p);padding-inline:18px 4px}
+.foto{perspective:900px}
+.foto .kartu{display:block;position:relative;overflow:hidden;border:1.5px solid var(--k);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s,box-shadow .3s}
+.foto img{border:0;transition:transform .6s,filter .6s}
+.foto .kartu::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff7 50%,transparent 65%) 150% 0/250% 100% no-repeat;pointer-events:none;transition:background-position .8s}
+.foto:is(:hover,:active) .kartu{box-shadow:14px 14px 0 var(--k)}
+.foto:is(:hover,:active) img{transform:scale(1.07);filter:grayscale(0) contrast(1)}
+.foto:is(:hover,:active) .kartu::after{background-position:-50% 0}
+.karya .bingkai{transition:transform .3s,box-shadow .3s}
+.karya:is(:hover,:focus-visible,:active) .bingkai{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--k)}
+.ket strong{background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;transition:background-size .35s}
+.karya:is(:hover,:focus-visible,:active) .ket strong{background-size:100% 2px}
+#surel{transition:letter-spacing .35s,transform .35s}
+#surel:hover{transform:translateX(12px);letter-spacing:-.01em}
+#muat{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:24px;background:var(--k);color:var(--p);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+#muat.selesai{transform:translateY(-101%);pointer-events:none}
+#muat .titik{display:flex;gap:14px}
+#muat .titik i{width:18px;height:18px;border-radius:50%;background:var(--p);animation:denyut .7s ease-in-out infinite alternate}
+#muat .titik i:nth-child(2){animation-delay:.15s}
+#muat .titik i:nth-child(3){animation-delay:.3s}
+#muat b{font:800 clamp(40px,10vw,96px) var(--d);font-variant-numeric:tabular-nums}
+@keyframes denyut{from{transform:scale(.3)}to{transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}.tombol,.foto img,.karya .bingkai,.cerita p,.cerita h3,.judul p,#kontak>p,.bawah p,#surel{transform:none!important}}
+</style>
+<nav aria-label="Menu utama"><b>LABIB ABDUL MANAN</b><div><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a></div><i id="maju" aria-hidden="true"></i></nav>
+<main>
+<section id="beranda">
+ <h1 class="sembunyi">Portofolio desain Labib Abdul Manan</h1>
+ <canvas id="raster" aria-hidden="true"></canvas>
+ <div class="bawah"><p>Setiap desain mulai dari satu titik. Sentuh bidangnya, lalu klik untuk mengganti kata.</p><button class="tombol" id="ganti" type="button">Ganti kata</button></div>
+</section>
+<section id="tentang">
+ <h2>Tentang<br>gw</h2>
+ <figure class="foto"><span class="kartu"><img src="karya/foto-labib.jpg" alt="Foto Labib Abdul Manan" width="880" height="1100"></span></figure>
+ <div class="cerita">
+  <p class="utama">Halo, gw Labib Abdul Manan. Gw bikin desain visual.</p>
+  <p>Di web ini ada logo, desain jersey, dan poster promosi buatan gw. Tiap karya punya warna dan karakternya sendiri.</p>
+  <h3>Biodata contoh</h3>
+  <p class="catatan">Selain nama, isian di bawah ini fiktif.</p>
+  <dl>
+   <div><dt>Nama</dt><dd>Labib Abdul Manan</dd></div>
+   <div><dt>Panggilan</dt><dd>Labib</dd></div>
+   <div><dt>Asal</dt><dd>Banjarnegara</dd></div>
+   <div><dt>Hobi</dt><dd>Tidur & Membaca</dd></div>
+   <div><dt>Warna favorit</dt><dd>Hitam, putih, dan pink</dd></div>
+   <div><dt>Motto</dt><dd>Dari satu titik jadi seribu ide</dd></div>
+  </dl>
+  <a class="tombol" href="#galeri">Lihat karya</a>
+ </div>
+</section>
+<section id="galeri"><div class="tempel">
+ <div class="judul"><h2>Galeri</h2><p>Logo, jersey, dan poster. Pilih karya untuk melihatnya lebih besar.</p></div>
+ <div id="rel"></div>
+</div></section>
+<section id="kontak">
+ <h2>Kontak</h2>
+ <p>Punya proyek desain? Ceritakan lewat email.</p>
+ <span id="surel">labibabdulmanan@gmail.com</span>
+ <button class="tombol" id="salin" type="button">Salin email</button>
+ <footer><span>Labib Abdul Manan, desainer</span><a href="#beranda">Kembali ke atas</a></footer>
+</section>
+</main>
+<dialog id="lihat" aria-labelledby="nm"><div class="bingkai" id="isi"></div><div class="ket"><strong id="nm"></strong><span id="jn"></span></div><button class="tombol" id="tutup" type="button">Tutup</button></dialog>
+<script>
+const $=id=>document.getElementById(id), tenang=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// GANTI: kata di beranda
+const KATA=["LA|BIB","AB|DUL","MA|NAN"]; // tanda | = tempat kata dipotong di ponsel
+// Karya: [judul, jenis, file, rasio lebar/tinggi]
+const KARYA=[["Logo Franternity","Logo","karya/logo-franternity.jpg",1.1250],
+["Jersey Zenith An-Najah","Desain jersey","karya/jersey-zenith.jpg",1.6495],
+["Nasi Goreng Spesial","Poster promosi","karya/poster-nasi-goreng.jpg",0.8000],
+["Smart Watch","Poster promosi","karya/poster-smart-watch.jpg",0.8000]];
+
+// Beranda: titik raster
+const c=$("raster"),x=c.getContext("2d");let W=0,H=0,T=[],n=0,mx=-999,my=-999,lihatHero=true,jalanRaf=0;
+function sasaran(){
+ const o=document.createElement("canvas");o.width=W;o.height=H;const g=o.getContext("2d",{willReadFrequently:true});
+ const kata=KATA[n%KATA.length],tegak=W<620;
+ const baris=tegak?kata.split("|"):[kata.replace("|","")];
+ g.font='800 100px Unbounded,"Arial Black",sans-serif';
+ const lebar=Math.max(...baris.map(b=>g.measureText(b).width));
+ const s=Math.min(100*W*.9/lebar,H*.8/baris.length);
+ g.font=`800 ${s}px Unbounded,"Arial Black",sans-serif`;g.textAlign="center";g.textBaseline="middle";
+ baris.forEach((b,i)=>g.fillText(b,W/2,H/2+(i-(baris.length-1)/2)*s*.98));
+ const d=g.getImageData(0,0,W,H).data;
+ T.forEach(t=>{let a=0;for(const [u,v] of [[0,0],[-3,-3],[3,-3],[-3,3],[3,3]]){const px=Math.round(t.x+u),py=Math.round(t.y+v);if(px>=0&&py>=0&&px<W&&py<H)a+=d[(py*W+px)*4+3]/255}t.m=a/5});
+}
+function ukur(){
+ W=c.clientWidth;H=c.clientHeight;const k=Math.min(devicePixelRatio||1,2);c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);
+ const j=W<620?8:11;T=[];for(let y=j/2,b=0;y<H;y+=j,b++)for(let u=j/2+(b%2)*j/2;u<W;u+=j)T.push({x:u,y,ox:0,oy:0,s:0,m:0,j});
+ sasaran();if(tenang)T.forEach(t=>t.s=t.m);gambar(0);
+}
+function gambar(w){
+ x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.beginPath();
+ const buyar=tenang?0:Math.min(1,Math.max(0,scrollY/(H||1)))**1.5;
+ for(const t of T){
+  let tx=0,ty=0,tambah=0;const dx=t.x-mx,dy=t.y-my,j=Math.hypot(dx,dy);
+  if(j<130){const f=(1-j/130)**2;tx=dx/(j||1)*f*36;ty=dy/(j||1)*f*36;tambah=f*.55}
+  if(tenang){t.ox=tx;t.oy=ty;t.s=t.m}else{t.ox+=(tx-t.ox)*.14;t.oy+=(ty-t.oy)*.14;t.s+=(t.m-t.s)*.08}
+  const nafas=tenang?0:Math.sin(w/700+t.x/90+t.y/60)*.04;
+  const r=t.j*(.09+nafas*(1-t.s)+t.s*.55+tambah*.35)*(1-buyar*.65),sudut=(t.x*12.9898+t.y*78.233)%6.2832,lari=buyar*(40+(t.x*7+t.y*13)%140),bx=Math.cos(sudut)*lari,by=Math.sin(sudut)*lari;
+  if(r>.2){x.moveTo(t.x+t.ox+bx+r,t.y+t.oy+by);x.arc(t.x+t.ox+bx,t.y+t.oy+by,r,0,6.2832)}
+ }
+ x.fill();
+}
+function putar(w){gambar(w);jalanRaf=lihatHero?requestAnimationFrame(putar):0}
+const arah=e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;if(tenang)gambar(0)};
+const lepas=()=>{mx=my=-999;if(tenang)gambar(0)};
+c.onpointermove=arah;c.onpointerdown=arah;c.onpointerleave=lepas;c.onpointercancel=lepas;
+const ganti=()=>{n++;sasaran();if(tenang)gambar(0)};
+c.onclick=ganti;$("ganti").onclick=ganti;
+let lw=0,lh=0;new ResizeObserver(()=>{if(c.clientWidth&&(c.clientWidth!==lw||c.clientHeight!==lh)){lw=c.clientWidth;lh=c.clientHeight;ukur()}}).observe(c);
+document.fonts.load('800 100px Unbounded').catch(()=>{}).then(()=>{if(W){sasaran();if(tenang)gambar(0)}});
+if(!tenang)new IntersectionObserver(([e])=>{lihatHero=e.isIntersecting;if(lihatHero&&!jalanRaf)jalanRaf=requestAnimationFrame(putar)}).observe(c);
+
+// Galeri
+const media=i=>`<img src="${KARYA[i][2]}" alt="${KARYA[i][1]}: ${KARYA[i][0]}">`;
+const rel=$("rel");
+rel.innerHTML=KARYA.map((k,i)=>`<button type="button" class="karya" data-i="${i}" style="--a:${k[3]}"><span class="bingkai">${media(i)}</span><span class="ket"><strong>${k[0]}</strong><span>${k[1]}</span></span></button>`).join("");
+rel.onclick=e=>{const b=e.target.closest(".karya");if(!b)return;const i=+b.dataset.i;$("isi").innerHTML=media(i);$("nm").textContent=KARYA[i][0];$("jn").textContent=KARYA[i][1];$("lihat").showModal()};
+$("tutup").onclick=()=>$("lihat").close();
+
+// Scroll turun menggeser galeri ke samping (hanya jika layar cukup tinggi)
+const gal=$("galeri"),LAJU=2;let jarak=0; // LAJU makin besar = galeri makin cepat lewat
+function geser(){if(!jarak)return;const p=Math.min(jarak,Math.max(0,56-gal.getBoundingClientRect().top)*LAJU);rel.style.transform=`translateX(${-p}px)`}
+function atur(){
+ const aktif=!tenang&&innerHeight>=620;document.documentElement.classList.toggle("jalan",aktif);rel.style.transform="";jarak=0;
+ if(aktif){jarak=Math.max(0,rel.scrollWidth-document.documentElement.clientWidth);gal.style.setProperty("--tinggi",jarak/LAJU+innerHeight-56+"px");geser()}
+}
+addEventListener("scroll",geser,{passive:true});addEventListener("resize",atur);atur();
+rel.addEventListener("focusin",e=>{const b=e.target.closest(".karya");if(jarak&&b&&b.matches(":focus-visible")){gal.querySelector(".tempel").scrollLeft=0;scrollTo({top:scrollY+gal.getBoundingClientRect().top-56+Math.min(jarak,b.offsetLeft-rel.firstElementChild.offsetLeft)/LAJU})}});
+
+// Foto miring mengikuti kursor
+const foto=document.querySelector(".foto");
+if(!tenang){foto.onpointermove=e=>{if(e.pointerType!=="mouse")return;const b=foto.getBoundingClientRect();foto.style.setProperty("--ry",((e.clientX-b.left)/b.width-.5)*14+"deg");foto.style.setProperty("--rx",(.5-(e.clientY-b.top)/b.height)*14+"deg")};
+foto.onpointerleave=()=>{foto.style.removeProperty("--rx");foto.style.removeProperty("--ry")}}
+document.addEventListener("touchstart",()=>{},{passive:true});
+
+// Efek scroll: garis kemajuan, menu aktif, judul bergeser
+const bagian=[...document.querySelectorAll("main>section")],menu=[...document.querySelectorAll("nav a")];
+const judulGeser=[$("tentang").querySelector("h2"),$("kontak").querySelector("h2")];
+function ikuti(){
+ const maks=document.documentElement.scrollHeight-innerHeight;
+ $("maju").style.transform=`scaleX(${maks>0?Math.min(1,scrollY/maks):0})`;
+ let kini=bagian[0].id;bagian.forEach(b=>{if(b.getBoundingClientRect().top<innerHeight*.45)kini=b.id});
+ if(maks>0&&scrollY>=maks-2)kini="kontak";
+ menu.forEach(a=>a.hash==="#"+kini?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
+ if(!tenang)judulGeser.forEach(h=>{const p=Math.min(1,Math.max(0,(h.parentElement.getBoundingClientRect().top-80)/innerHeight));h.style.translate=`${p*60}px 0`});
+}
+addEventListener("scroll",ikuti,{passive:true});addEventListener("resize",ikuti);ikuti();
+// Efek muncul saat elemen masuk layar (isi tetap terlihat kalau skrip animasi tidak jalan)
+if(!tenang&&Element.prototype.animate){
+ const efek=new Map();
+ const daftar=(pilih,dari,jeda=0)=>document.querySelectorAll(pilih).forEach((el,i)=>efek.set(el,[dari,i*jeda]));
+ daftar(".foto",{clipPath:"inset(100% 0 0 0)",translate:"0 60px"});
+ daftar(".cerita>p,.cerita h3,.cerita>.tombol",{opacity:0,translate:"0 40px"});
+ daftar(".cerita dl div",{opacity:0,translate:"80px 0"},90);
+ daftar("#galeri .judul",{opacity:0,translate:"0 60px"});
+ daftar(".karya",{opacity:0,translate:"0 80px",scale:".92"},90);
+ daftar("#kontak>p,#surel,#salin,footer",{opacity:0,translate:"0 50px"},80);
+ const lihatMasuk=new IntersectionObserver(es=>es.forEach(e=>{
+  const el=e.target,[dari,jeda]=efek.get(el);
+  if(!e.isIntersecting){el.dataset.siap="1";return}
+  if(el.dataset.siap!=="1")return;el.dataset.siap="";
+  const ke={opacity:1,translate:"0 0",scale:"1",clipPath:"inset(0 0 0 0)"};
+  el.animate([dari,Object.fromEntries(Object.keys(dari).map(k=>[k,ke[k]]))],{duration:800,delay:Math.min(jeda,500),easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
+ }),{threshold:.05});
+ efek.forEach((_,el)=>lihatMasuk.observe(el));
+}
+
+$("salin").onclick=()=>{const gagal=()=>{getSelection().selectAllChildren($("surel"));$("salin").textContent="Teks dipilih, salin manual"};navigator.clipboard?navigator.clipboard.writeText($("surel").textContent).then(()=>$("salin").textContent="Email tersalin",gagal):gagal()};
+// Layar loading singkat. Dibuat lewat skrip supaya halaman tidak pernah tertahan kalau skrip gagal.
+if(!tenang){
+ const LAMA=1200,m=document.createElement("div");m.id="muat";m.setAttribute("aria-hidden","true");
+ m.innerHTML='<span class="titik"><i></i><i></i><i></i></span><b>0%</b>';document.body.append(m);
+ const mulai=performance.now(),angka=m.querySelector("b");
+ const hitung=setInterval(()=>angka.textContent=Math.min(100,Math.round((performance.now()-mulai)/LAMA*100))+"%",30);
+ setTimeout(()=>{clearInterval(hitung);angka.textContent="100%";m.classList.add("selesai");T.forEach(t=>t.s=0);setTimeout(()=>m.remove(),600)},LAMA);
+}
+</script>
+
+</body></html>
